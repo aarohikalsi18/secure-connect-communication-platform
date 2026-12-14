@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Connect</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div class="brand">SC</div><div><h1>Secure Connect</h1><p>Private notes · Real-time communication</p></div></header>
+    <section class="panel" id="authPanel">
+      <h2>Welcome</h2>
+      <div class="tabs"><button id="showLogin" class="active">Login</button><button id="showSignup">Sign up</button></div>
+      <form id="authForm">
+        <label id="usernameLabel" class="hidden">Username<input id="username" autocomplete="username"></label>
+        <label>Email<input id="email" type="email" required autocomplete="email"></label>
+        <label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <button class="primary" type="submit" id="authSubmit">Login</button>
+      </form>
+      <p id="authMessage" class="message"></p>
+    </section>
+    <section class="workspace hidden" id="appPanel">
+      <div class="welcome"><div><h2 id="hello"></h2><p>Your workspace is ready.</p></div><button id="logout" class="secondary">Log out</button></div>
+      <div class="columns">
+        <section class="panel">
+          <h3>My Notes</h3>
+          <form id="noteForm">
+            <input id="noteTitle" placeholder="Note title" required>
+            <textarea id="noteContent" placeholder="Write your note..." required></textarea>
+            <button class="primary">Save note</button>
+          </form>
+          <div id="notesList"></div>
+        </section>
+        <section class="panel">
+          <h3>Live Chat</h3>
+          <label>Room<input id="room" value="general"></label>
+          <button id="joinRoom" class="secondary">Join room</button>
+          <div id="chatLog" class="chatlog"></div>
+          <form id="chatForm" class="chatform">
+            <input id="chatInput" placeholder="Write a message..." required>
+            <button class="primary">Send</button>
+          </form>
+          <p id="chatStatus" class="message"></p>
+        </section>
+      </div>
+    </section>
+    <footer>Lab 4 · Web Dev III</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
